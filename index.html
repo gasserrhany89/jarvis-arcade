@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JARVIS Arcade</title>
-<meta name="claude:search" content="A dark graphite booth arcade with chrome and glowing cyan accents, with five quick marketing mini games: swipe social posts as viral or flop, catch strong hook words, stack a sales funnel tower, stop a clock at the best posting time, and match customer personas to messages. Each game has a leaderboard, sound and full-screen mode, like a playus-style event kiosk.">
+<meta name="claude:search" content="A dark graphite booth arcade with chrome and glowing cyan accents, with six quick marketing mini games: swipe social posts as viral or flop, catch strong hook words, stack a sales funnel tower, stop a clock at the best posting time, and match customer personas to messages. Each game has a leaderboard, sound and full-screen mode, like a playus-style event kiosk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -85,7 +85,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-off
       <div>
         <h1>Can you beat <span class="chr">JARVIS?</span></h1>
         <span class="ar">تقدر تغلب JARVIS؟</span>
-        <p>Five quick marketing games. Test your reactions, your timing and your memory against the AI marketer built for Egyptian small businesses.</p>
+        <p>Six quick marketing games. Test your reactions, your timing and your memory against the AI marketer built for Egyptian small businesses.</p>
       </div>
       <div class="hm" aria-hidden="true"><img src="mark.png" alt=""></div>
     </div>
@@ -207,6 +207,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-off
 .lb .sc{font-weight:900;font-variant-numeric:tabular-nums}
 .lb li.me{background:rgba(79,214,245,.14);border-radius:10px}
 .empty{color:var(--mute);padding:14px 0}
+.pr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6px 16px 3vh;overflow-y:auto}
+.prc{width:min(94vw,620px);background:linear-gradient(180deg,#161c25,#0e1218);border:1px solid var(--line);border-radius:24px;padding:22px}
+.prc h3{font-family:var(--wide);font-weight:400;font-size:clamp(19px,2.6vw,27px);line-height:1.2}
+.prc p{color:var(--mute);margin-top:6px}
+.aud{display:inline-block;margin-top:12px;border:1px solid rgba(79,214,245,.4);color:var(--cy);border-radius:99px;padding:4px 12px;font-size:14px}
+.pval{font-family:var(--wide);font-size:clamp(34px,6.5vw,60px);line-height:1.1;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:1.1em;text-align:center}
+.prow{display:flex;gap:10px;align-items:center;width:min(94vw,620px)}
+.prow[hidden],.scale[hidden]{display:none}
+.prow input{flex:1;accent-color:var(--cy);height:44px;cursor:pointer}
+.pb{width:52px;height:52px;flex:none;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:26px;font-weight:800}
+.pb:hover{border-color:var(--cy)}
+.scale{width:min(94vw,620px);padding:34px 0 30px}
+.sbar{position:relative;height:10px;border-radius:99px;background:var(--panel)}
+.sbar .mk{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%)}
+.sbar .mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700}
+.sbar .you{background:#eef3f8}.sbar .you span{bottom:24px}
+.sbar .jv{background:var(--cy);box-shadow:0 0 16px var(--cy)}.sbar .jv span{top:24px;color:var(--cy)}
 .bc.qr{display:flex;flex-direction:column;align-items:center;text-align:center}
 #qrBox{background:#fff;padding:12px;border-radius:16px;margin:8px 0 10px;box-shadow:0 0 40px rgba(79,214,245,.25)}
 #qrBox img,#qrBox canvas{display:block;width:200px;height:200px}
@@ -618,13 +635,77 @@ const PersonaMatch=(()=>{
   gm.key=()=>{};
   return gm;})();
 
+/* =================================================================
+   GAME 6 · PRICE IT RIGHT  (precision)
+   ================================================================= */
+const PriceRight=(()=>{
+  const P=[
+    {n:'Shawarma combo',d:'Chicken shawarma, fries and a cold drink',a:'University students near campus',min:50,max:400,step:5,p:165,why:'Under 200 keeps it an everyday student meal, not a treat.'},
+    {n:'Large koshary',d:'Classic bowl with extra crispy onions',a:'Office workers at lunch',min:40,max:250,step:5,p:85,why:'It\'s comfort food: people start to notice once it goes past 100.'},
+    {n:'Specialty iced latte',d:'Oat milk, single-origin beans, Zamalek café',a:'Young professionals',min:60,max:400,step:5,p:160,why:'This crowd pays for the vibe and the cup photo, not just the coffee.'},
+    {n:'Limited streetwear hoodie',d:'Local brand, only 100 pieces made',a:'Gen Z fashion fans',min:400,max:4000,step:50,p:1450,why:'A limited drop and a local brand story support a premium price.'},
+    {n:'Basic cotton t-shirt',d:'Online brand, five colors',a:'Everyday shoppers',min:150,max:1500,step:25,p:550,why:'It has to beat mall basics while staying an impulse buy.'},
+    {n:'Phone case with your name',d:'Custom printed, ships in 3 days',a:'Teens and gift buyers',min:100,max:1000,step:10,p:320,why:'Personalization justifies about double the price of a plain case.'},
+    {n:'Gym membership, 1 month',d:'Mid-range gym in Nasr City',a:'Gym beginners',min:400,max:4000,step:50,p:1400,why:'For a first month, staying under 1,500 feels fair and low-risk.'},
+    {n:'Haircut and beard trim',d:'Modern barbershop, booking app',a:'Young men, weekly regulars',min:80,max:800,step:10,p:300,why:'Regulars come back often, so the price has to feel easy to repeat.'},
+    {n:'Box of 6 birthday cupcakes',d:'Custom toppers and a name card',a:'Parents ordering for parties',min:150,max:1200,step:10,p:480,why:'For a gift or an occasion, people pay more than they would for themselves.'},
+    {n:'8-week English course',d:'Online, evening classes, certificate',a:'Fresh graduates job hunting',min:500,max:8000,step:100,p:2500,why:'Tied to getting a job, so it can be priced as an investment.'},
+    {n:'At-home car wash',d:'They come to your building',a:'Busy car owners',min:100,max:1000,step:10,p:350,why:'Convenience adds a premium over a regular car wash, but not too much.'},
+    {n:'Handmade scented candle',d:'Soy wax, 200g jar, gift-ready',a:'Instagram gift shoppers',min:100,max:1500,step:10,p:450,why:'Gift packaging plus handmade lets you price above supermarket candles.'}];
+  const ROUNDS=8,SECS=12;
+  const gm={id:'pr',title:'Price It Right',skill:'Precision game',tiers:[600,380],
+    how:['JARVIS shows a product and who it\'s for.','Slide to the price that would sell best in Cairo, then tap <b>Lock price</b>. You have 12 seconds.','The closer you get to JARVIS\'s price, the more points. Within 5% counts as spot on.']};
+  let run=false,list,round,score,left,raf,prev,cur,val,locked=true,tm,hits,perf;
+  const fmt=n=>'EGP '+Math.round(n).toLocaleString('en-US');
+  const hudU=()=>hud([['Round',`${Math.max(1,Math.min(round,ROUNDS))}/${ROUNDS}`],['Score',score],['Time',Math.ceil(Math.max(0,left))]]);
+  const pct=v=>clamp((v-cur.min)/(cur.max-cur.min)*100,0,100);
+  function show(){$('#pVal').textContent=fmt(val);}
+  function load(){const inp=$('#pIn');inp.min=cur.min;inp.max=cur.max;inp.step=cur.step;
+    val=Math.round((cur.min+(cur.max-cur.min)*rnd(.15,.85))/cur.step)*cur.step;inp.value=val;inp.disabled=false;show();
+    $('#pCard').innerHTML=`<h3>${esc(cur.n)}</h3><p>${esc(cur.d)}</p><span class="aud">For: ${esc(cur.a)}</span>`;
+    $('#pScale').hidden=true;$('#pRow').hidden=false;$('#pLock').textContent='Lock price';
+    $('#pWhy').innerHTML=`<span class="mute">Range ${fmt(cur.min)} – ${fmt(cur.max)} · drag or use − / +</span>`;}
+  function nudge(d){if(locked)return;const inp=$('#pIn');val=clamp(val+d*cur.step*(cur.max-cur.min>2000?2:1),cur.min,cur.max);inp.value=val;show();Sound.tick();}
+  gm.setup=()=>{list=shuffle(P).slice(0,ROUNDS);round=0;score=0;hits=0;perf=0;run=false;locked=true;left=SECS;clearTimeout(tm);
+    stage.innerHTML=`<div class="pr"><div class="vtime"><i id="pBar"></i></div><div class="prc" id="pCard"></div><div class="pval" id="pVal"></div>
+      <div class="prow" id="pRow"><button class="pb" data-d="-1" aria-label="Lower price">−</button><input type="range" id="pIn" aria-label="Price"><button class="pb" data-d="1" aria-label="Raise price">+</button></div>
+      <div class="scale" id="pScale" hidden></div>
+      <button class="btn" id="pLock" type="button">Lock price</button><div class="vwhy" id="pWhy"></div>
+      <small class="mute">Prices are JARVIS's suggestions for this game.</small></div>`;
+    $('#pIn').oninput=e=>{if(locked)return;val=+e.target.value;show();};
+    $('#pRow').onclick=e=>{const b=e.target.closest('[data-d]');if(b)nudge(+b.dataset.d);};
+    $('#pLock').onclick=()=>{if(!run)return;if(!locked)lock();else next();};
+    cur=list[0];load();$('#pIn').disabled=true;hudU();};
+  gm.begin=()=>{run=true;next();prev=performance.now();raf=requestAnimationFrame(loop);};
+  function next(){clearTimeout(tm);if(!run)return;round++;if(round>ROUNDS){end();return;}cur=list[round-1];load();locked=false;left=SECS;hudU();}
+  function loop(t){if(!run)return;const dt=Math.min(.05,(t-prev)/1000);prev=t;
+    if(!locked){left-=dt;const b=$('#pBar');if(b){b.style.width=(Math.max(0,left)/SECS*100)+'%';b.classList.toggle('low',left<3);}if(left<=0){left=0;lock();}hudU();}
+    raf=requestAnimationFrame(loop);}
+  function lock(){if(locked)return;locked=true;$('#pIn').disabled=true;
+    const diff=Math.abs(val-cur.p),spot=diff<=cur.p*.05,pts=spot?100:Math.round(Math.max(0,100*(1-diff/(cur.p*.4))));
+    const bonus=pts>0?Math.round(left):0;score+=pts+bonus;if(pts>=60)hits++;if(spot)perf++;
+    if(pts>=60)Sound.good(hits+(spot?4:0));else Sound.bad();
+    const sc=$('#pScale');sc.hidden=false;$('#pRow').hidden=true;
+    sc.innerHTML=`<div class="sbar"><i class="mk you" style="left:${pct(val)}%"><span>You ${fmt(val)}</span></i><i class="mk jv" style="left:${pct(cur.p)}%"><span>JARVIS ${fmt(cur.p)}</span></i></div>`;
+    $('#pVal').textContent=spot?'Spot on!':pts>=60?'+'+(pts+bonus):pts>0?'+'+(pts+bonus)+' · close-ish':'Way off';
+    $('#pWhy').innerHTML=`<b class="${pts>=60?'up':'down'}">JARVIS would charge ${fmt(cur.p)}.</b> ${esc(cur.why)}`;
+    $('#pLock').textContent=round>=ROUNDS?'See results':'Next product →';hudU();
+    tm=setTimeout(()=>{if(run&&locked)next();},5000);}
+  function end(){run=false;cancelAnimationFrame(raf);clearTimeout(tm);
+    finish(gm,score,[['Close calls',`${hits}/${ROUNDS}`],['Spot on',perf]],`${perf} spot on`);}
+  gm.stop=()=>{run=false;cancelAnimationFrame(raf);clearTimeout(tm);};
+  gm.key=(e,down)=>{if(!down)return;if(e.key==='ArrowLeft'){nudge(-1);return true;}if(e.key==='ArrowRight'){nudge(1);return true;}
+    if(e.key==='Enter'||e.key===' '){if(!locked)lock();else next();return true;}};
+  return gm;})();
+
 /* ============ registry + home ============ */
-const GAMES=[ViralFlop,HookCatcher,StackFunnel,PostClock,PersonaMatch];
+const GAMES=[ViralFlop,HookCatcher,StackFunnel,PostClock,PriceRight,PersonaMatch];
 const META={
   vf:{d:'Swipe up if a post will go viral, down if it will flop.',c:'3 lives',art:`<svg viewBox="0 0 160 62"><rect x="40" y="4" width="80" height="54" rx="10" fill="#eef3f8"/><rect x="50" y="14" width="44" height="6" rx="3" fill="#4fd6f5"/><rect x="50" y="26" width="60" height="6" rx="3" fill="#8fa0b0"/><rect x="50" y="38" width="36" height="6" rx="3" fill="#8fa0b0"/><path d="M20 40V14m-8 8 8-8 8 8" stroke="#4fd6f5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 22v26m-8-8 8 8 8-8" stroke="#c9d2db" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`},
   hc:{d:'Catch power words that stop the scroll. Dodge the weak ones.',c:'45 seconds',art:`<svg viewBox="0 0 160 62"><rect x="14" y="6" width="50" height="18" rx="9" fill="#eef3f8"/><rect x="90" y="16" width="56" height="18" rx="9" fill="#eef3f8" opacity=".55"/><rect x="40" y="44" width="80" height="16" rx="7" fill="#c9d2db"/></svg>`},
   sf:{d:'Drop each funnel stage perfectly. Overhang is customers lost.',c:'Endless',art:`<svg viewBox="0 0 160 62"><rect x="40" y="46" width="80" height="13" rx="5" fill="#eef3f8"/><rect x="44" y="31" width="72" height="13" rx="5" fill="#c9d2db"/><rect x="50" y="16" width="62" height="13" rx="5" fill="#8fa0b0"/><rect x="74" y="2" width="62" height="13" rx="5" fill="#4fd6f5"/></svg>`},
   pc:{d:'Stop the clock inside the best time to post for each audience.',c:'8 rounds',art:`<svg viewBox="0 0 160 62"><circle cx="80" cy="31" r="28" fill="#eef3f8"/><path d="M80 9a22 22 0 0 1 21 15" stroke="#c9d2db" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M80 31l14-12" stroke="#4fd6f5" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="31" r="5" fill="#0b0e13"/></svg>`},
+  pr:{d:'Guess the price that would sell best in Cairo. Get close to JARVIS.',c:'8 products',art:`<svg viewBox="0 0 160 62"><path d="M52 10h46l22 21-22 21H52z" fill="#eef3f8"/><circle cx="62" cy="31" r="5" fill="#0b0e13"/><text x="90" y="37" text-anchor="middle" font-family="Michroma,sans-serif" font-size="15" fill="#0b0e13">EGP</text><rect x="20" y="54" width="120" height="4" rx="2" fill="#8fa0b0"/><circle cx="96" cy="56" r="6" fill="#4fd6f5"/></svg>`},
   pm:{d:'Flip cards to match each customer with the message that wins them.',c:'6 pairs',art:`<svg viewBox="0 0 160 62"><rect x="20" y="6" width="36" height="50" rx="8" fill="#eef3f8"/><rect x="62" y="6" width="36" height="50" rx="8" fill="#c9d2db"/><rect x="104" y="6" width="36" height="50" rx="8" fill="#0b0e13" stroke="#fff" stroke-width="2"/><circle cx="38" cy="24" r="8" fill="#4fd6f5"/></svg>`}};
 $('#tiles').innerHTML=GAMES.map((x,i)=>`<button class="tile" data-play="${i}"><div class="art">${META[x.id].art}</div><div class="sk">${esc(x.skill)}</div><h2>${esc(x.title)}</h2><p>${esc(META[x.id].d)}</p><div class="meta"><span class="chip">${esc(META[x.id].c)}</span><span class="go">Play</span></div></button>`).join('');
 
@@ -658,7 +739,7 @@ addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.shiftKey&&(e.key==='X'||e.key==='x')){e.preventDefault();confirmReset();return;}
   if(e.key==='Escape'){modal.classList.contains('on')?closeModal():goHome();return;}
   if(e.target.tagName==='INPUT'||modal.classList.contains('on'))return;
-  if(current==='home'&&/^[1-5]$/.test(e.key)){launch(+e.key-1);return;}
+  if(current==='home'&&/^[1-6]$/.test(e.key)){launch(+e.key-1);return;}
   if(current==='home'&&(e.key==='l'||e.key==='L')){openBoard();return;}
   if(current==='game'&&cur&&gameActive&&!ov.classList.contains('on')){if(cur.key(e,true))e.preventDefault();}});
 addEventListener('keyup',e=>{if(current==='game'&&cur&&cur.key)cur.key(e,false);});
